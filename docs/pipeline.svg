@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="730" viewBox="0 0 1160 730" role="img" aria-labelledby="title desc">
+  <title id="title">Как из диалога получается точная строка цены</title>
+  <desc id="desc">Три модели читают диалог. Для решения о наличии предложения используются веса 0,70 у RuModernBERT и 0,30 у Qwen. Совпадение непустых цитат Qwen и Gemma заменяет вариант RuModernBERT. Детектор Services проверяет только отказы в услугах. В answer.csv попадает цена или NONE.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, "DejaVu Sans", sans-serif; fill: #132945; }
+      .h { font-size: 25px; font-weight: 700; }
+      .p { font-size: 20px; fill: #334a66; }
+      .eyebrow { font-size: 16px; font-weight: 700; letter-spacing: 1.4px; }
+      .line { fill: none; stroke: #7b90a8; stroke-width: 2.6; stroke-linejoin: round; }
+      .white { fill: #ffffff; }
+      .muted { fill: #cddbeb; }
+      .blue { fill: #2053a8; }
+      .green { fill: #006d64; }
+      .purple { fill: #65479e; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#7b90a8"/>
+    </marker>
+  </defs>
+  <rect width="1160" height="730" rx="22" fill="#f4f7fb"/>
+  <rect x="24" y="24" width="1112" height="86" rx="14" fill="#132945"/>
+  <g transform="translate(50,47)" fill="none" stroke="#97e5d5" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M6 0h29q6 0 6 6v17q0 6-6 6H19L8 39V29H6q-6 0-6-6V6q0-6 6-6Z"/>
+    <path d="M10 10h21M10 19h14"/>
+  </g>
+  <text class="h white" x="114" y="75">Категория и диалог с ролями</text>
+  <text class="p muted" x="1106" y="74" text-anchor="end">Цену можно взять только из сообщения покупателя</text>
+
+  <g class="line">
+    <path d="M580 110V131 M200 131H960"/>
+    <path d="M200 131V153" marker-end="url(#arrow)"/>
+    <path d="M580 131V153" marker-end="url(#arrow)"/>
+    <path d="M960 131V153" marker-end="url(#arrow)"/>
+  </g>
+  <g fill="#fff" stroke="#cdd8e6" stroke-width="1.6">
+    <rect x="24" y="156" width="352" height="144" rx="14"/>
+    <rect x="404" y="156" width="352" height="144" rx="14"/>
+    <rect x="784" y="156" width="352" height="144" rx="14"/>
+  </g>
+  <text x="48" y="192" class="h">RuModernBERT</text>
+  <text x="48" y="226" class="p">Ранжирует фрагменты</text>
+  <text x="48" y="251" class="p">покупателя и вариант NONE</text>
+  <text x="48" y="281" class="eyebrow blue">ЭПОХИ 1 И 2</text>
+  <text x="428" y="192" class="h">Qwen3.5-4B</text>
+  <text x="428" y="226" class="p">Оценивает предложение</text>
+  <text x="428" y="251" class="p">и копирует цену из чата</text>
+  <text x="428" y="281" class="eyebrow blue">LoRA  ·  ЭПОХА 1</text>
+  <text x="808" y="192" class="h">Gemma 3 4B IT</text>
+  <text x="808" y="226" class="p">Независимо оценивает</text>
+  <text x="808" y="251" class="p">предложение и даёт цитату</text>
+  <text x="808" y="281" class="eyebrow blue">LoRA  ·  ЭПОХА 1</text>
+
+  <g class="line">
+    <path d="M200 300V322H960V300 M580 300V322"/>
+    <path d="M294 322V344" marker-end="url(#arrow)"/>
+    <path d="M866 322V344" marker-end="url(#arrow)"/>
+  </g>
+  <rect x="24" y="347" width="540" height="156" rx="14" fill="#e6efff" stroke="#b3cefa" stroke-width="1.5"/>
+  <text x="48" y="386" class="h blue">Есть ли предложение?</text>
+  <text x="48" y="422" class="p">0,70 × P(BERT) + 0,30 × P(Qwen)</text>
+  <text x="48" y="455" class="p">При оценке ≥ 0,50 выдаём цену,</text>
+  <text x="48" y="481" class="p">при меньшей — NONE.</text>
+  <rect x="596" y="347" width="540" height="156" rx="14" fill="#e0f4ef" stroke="#a4ddd0" stroke-width="1.5"/>
+  <text x="620" y="386" class="h green">Какую строку вернуть?</text>
+  <text x="620" y="422" class="p">Если Qwen и Gemma дали одну и ту же</text>
+  <text x="620" y="449" class="p">цитату, берём её. Иначе берём лучший</text>
+  <text x="620" y="476" class="p">фрагмент RuModernBERT.</text>
+
+  <g class="line">
+    <path d="M294 503V527H866V503"/>
+    <path d="M580 527V550" marker-end="url(#arrow)"/>
+  </g>
+  <rect x="24" y="553" width="792" height="153" rx="14" fill="#f0ebfc" stroke="#d3c6ee" stroke-width="1.5"/>
+  <text x="48" y="589" class="h purple">Только для NONE в Services</text>
+  <text x="48" y="622" class="p">Отдельный RuModernBERT проверяет пропуск по 4 фолдам.</text>
+  <text x="48" y="650" class="p">Возвращаем цену, если обе оценки ≥ 0,50 и есть ровно одна</text>
+  <text x="48" y="678" class="p">уникальная цитата. Остальные ответы сохраняем.</text>
+  <path class="line" d="M816 630H859" marker-end="url(#arrow)"/>
+  <rect x="862" y="553" width="274" height="153" rx="14" fill="#132945"/>
+  <text x="999" y="610" class="h white" text-anchor="middle">answer.csv</text>
+  <path d="M895 629H1103" stroke="#4e6380" stroke-width="1.5"/>
+  <text x="999" y="665" class="p muted" text-anchor="middle">Цена или NONE</text>
+</svg>

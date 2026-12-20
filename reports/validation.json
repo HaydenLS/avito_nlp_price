@@ -1,0 +1,170 @@
+{
+  "splits": {
+    "train": 19856,
+    "val": 3621,
+    "test": 3349
+  },
+  "val_by_epoch": {
+    "ranker": [
+      0.85546497,
+      0.85600474,
+      0.88141919,
+      0.87235273
+    ],
+    "qwen": [
+      0.91528098,
+      0.89704915
+    ],
+    "gemma": [
+      0.8941265,
+      0.86807598,
+      0.88392078
+    ]
+  },
+  "selection": {
+    "ranker": {
+      "epochs": [
+        1,
+        2
+      ],
+      "val_f1": 0.8895307032804631
+    },
+    "qwen": {
+      "epoch": 1,
+      "val_f1": 0.9152809782943413
+    },
+    "gemma": {
+      "epoch": 1,
+      "val_f1": 0.8941265000358285
+    }
+  },
+  "fusion": {
+    "weights": {
+      "p_ranker": 0.7,
+      "p_qwen": 0.3,
+      "p_gemma": 0.0
+    },
+    "threshold": 0.5,
+    "services": {
+      "epochs": [
+        2,
+        3
+      ],
+      "threshold": 0.5
+    }
+  },
+  "weight_combinations": 232,
+  "val_exact_f1": {
+    "ranker": {
+      "Goods": 0.95055821,
+      "Realty": 0.88673139,
+      "Services": 0.78651685,
+      "Transport": 0.93431635,
+      "macro_f1": 0.8895307
+    },
+    "qwen": {
+      "Goods": 0.95433071,
+      "Realty": 0.92744479,
+      "Services": 0.82474227,
+      "Transport": 0.95460614,
+      "macro_f1": 0.91528098
+    },
+    "gemma": {
+      "Goods": 0.9544741,
+      "Realty": 0.90965732,
+      "Services": 0.76923077,
+      "Transport": 0.94314381,
+      "macro_f1": 0.8941265
+    },
+    "equal_consensus": {
+      "Goods": 0.96835443,
+      "Realty": 0.90506329,
+      "Services": 0.81318681,
+      "Transport": 0.95403065,
+      "macro_f1": 0.9101588
+    },
+    "blend_ranker_text": {
+      "Goods": 0.94753577,
+      "Realty": 0.89677419,
+      "Services": 0.80434783,
+      "Transport": 0.93795864,
+      "macro_f1": 0.89665411
+    },
+    "blend_consensus": {
+      "Goods": 0.96661367,
+      "Realty": 0.91612903,
+      "Services": 0.84782609,
+      "Transport": 0.95663776,
+      "macro_f1": 0.92180164
+    },
+    "with_services": {
+      "Goods": 0.96661367,
+      "Realty": 0.91612903,
+      "Services": 0.84210526,
+      "Transport": 0.95663776,
+      "macro_f1": 0.92037143
+    }
+  },
+  "val_errors": {
+    "Goods": {
+      "chats": 908,
+      "gold": 315,
+      "issued": 314,
+      "correct": 304,
+      "missed": 7,
+      "extra": 6,
+      "wrong": 4
+    },
+    "Realty": {
+      "chats": 687,
+      "gold": 157,
+      "issued": 153,
+      "correct": 142,
+      "missed": 8,
+      "extra": 4,
+      "wrong": 7
+    },
+    "Services": {
+      "chats": 593,
+      "gold": 47,
+      "issued": 48,
+      "correct": 40,
+      "missed": 5,
+      "extra": 6,
+      "wrong": 2
+    },
+    "Transport": {
+      "chats": 1433,
+      "gold": 745,
+      "issued": 754,
+      "correct": 717,
+      "missed": 9,
+      "extra": 18,
+      "wrong": 19
+    }
+  },
+  "val_consensus": {
+    "changed": 35,
+    "correct_before": 4,
+    "correct_after": 29
+  },
+  "val_without_literal_match": 7,
+  "val_later_number": {
+    "chats": 148,
+    "exact_matches": {
+      "ranker": 116,
+      "qwen": 138,
+      "gemma": 125,
+      "equal_consensus": 131,
+      "blend_ranker_text": 117,
+      "blend_consensus": 133,
+      "with_services": 133
+    }
+  },
+  "services": {
+    "train_oof_binary_f1": 0.8018433179723502,
+    "added_val": 3,
+    "correct_added_val": 1,
+    "added_test": 7
+  }
+}

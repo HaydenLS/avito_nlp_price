@@ -1,0 +1,36 @@
+# Данные, выгрузки, ответы и локальные артефакты
+data/
+outputs/
+runs/
+models/
+checkpoints/
+wandb/
+*.csv
+*.tsv
+*.jsonl
+*.parquet
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.npy
+*.npz
+
+# Секреты и временные файлы
+.env
+.env.*
+*.pem
+*.key
+.venv/
+.ipynb_checkpoints/
+__pycache__/
+.ruff_cache/
+.pytest_cache/
+.DS_Store
+Thumbs.db

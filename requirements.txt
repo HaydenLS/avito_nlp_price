@@ -1,0 +1,7 @@
+# Google Colab, GPU A100. Сборку torch с CUDA оставляем из образа.
+# В исходном прогоне torch==2.14.1+cu130. В Colab уже есть numpy, pandas,
+# matplotlib, IPython, tqdm и google.colab. Остальные зависимости ставит pip.
+transformers==5.24.1
+peft==0.22.0
+accelerate==1.16.0
+scikit-learn==1.7.2
