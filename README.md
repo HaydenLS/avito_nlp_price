@@ -32,11 +32,7 @@
 
 ### Веса моделей и локальный инференс
 
-**[Папка с весами на Google Диске](https://drive.google.com/drive/folders/1neI55VtZylhIzlgZV9P4r44A45zyt0vy?usp=sharing)** · [inference.ipynb](inference.ipynb)
-
-Для запуска нужны `test.csv` и полный ZIP-архив из папки с весами. Оба файла должны лежать рядом с ноутбуком. По умолчанию архив называется `weights.zip`. Если имя отличается, путь задаётся в `WEIGHTS_ZIP` в ячейке «Гиперпараметры». Ноутбук сам проверяет и распаковывает архив.
-
-В архив входят чекпойнты RuModernBERT, адаптеры LoRA с бинарными головами, промпты и параметры ансамбля. Для Services нужны восемь чекпойнтов, по две эпохи на каждый из четырёх фолдов. Архив `*_backup.zip` с одними стартовыми весами Services для полного запуска не подходит.
+Веса опубликованы на Google Диске. **[Скачайте weights.zip](https://drive.google.com/drive/folders/1neI55VtZylhIzlgZV9P4r44A45zyt0vy?usp=sharing)** и положите архив вместе с `test.csv` рядом с [inference.ipynb](inference.ipynb).
 
 1. В локальном окружении с Python 3.11 и [PyTorch](https://pytorch.org/get-started/locally/) запускается JupyterLab из корня репозитория. Для работы на видеокарте нужна сборка PyTorch с CUDA. Команды ниже подходят для окружения с уже установленным PyTorch.
 
